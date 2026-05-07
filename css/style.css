@@ -220,12 +220,330 @@ li {
   color: var(--oceano-profundo);
 }
 
-.link-card{
+.link-card {
   display: inline-block;
   margin-bottom: 1.6rem;
   font-weight: 700;
   color: var(--coral);
 }
 
-/* Proxima aula - Tratamento de guias */
+.guia {
+  background: linear-gradient(180deg,
+      rgba(22, 166, 182, 0.08),
+      rgba(255, 250, 241, 0.7)),
+    linear-gradient(90deg,
+      rgba(255, 255, 255, 0.45),
+      rgba(255, 255, 255, 0.2));
+}
+
+.grade-guia {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.bloco-guia {
+  padding: 1.5rem;
+}
+
+.bloco-guia h3 {
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+  font-size: 1.35rem;
+}
+
+.destaque-guia {
+  background: linear-gradient(160deg,
+      rgba(10, 92, 120, 0.95) rgba(22, 166, 182, 0.8));
+}
+
+.destaque-guia code {
+  color: #ffffff;
+}
+
+code {
+  padding: 0.15rem 0.4rem;
+  border-radius: 8px;
+  background: rgba(7, 59, 76, 0.08);
+  font-family: Consolas, monospace;
+}
+
+.painel-planejamento {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.4rem;
+  padding: 1.5rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.formulario input,
+.formulario select {
+  background: #ffffff;
+}
+
+.formulario button {
+  background: var(--oceano);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dicas {
+  padding: 0.4rem 0.4rem 0.4rem 0;
+}
+
+.dicas h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.rodape {
+  padding: 2rem 6vw 3rem;
+  color: var(--texto-suave);
+}
+
+/* Tratando com CSS o ambiente MOBILE com a TAG @media */
+
+@media (max-width: 980px) {
+
+  .cards,
+  .grade-guia,
+  .painel-planejamento {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .menu {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .menu-links {
+    flex-wrap: wrap;
+  }
+
+  .hero-conteudo {
+    padding-top: 4rem;
+  }
+
+  .secao,
+  .hero,
+  .rodape {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+}
+
+.quadro-info {
+  padding: 1.5rem;
+}
+
+.coluna-info {
+  padding: 0.4rem;
+}
+
+.lista-tags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  padding-left: 1.2rem;
+}
+
+.formulario-avancado textarea {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  border: 1px solid;
+  font: inherit;
+  background: #FFFFFF;
+  resize: vertical;
+}
+
+.grupo-botoes {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.grupo-botoes button {
+  flex: 1 1 220px;
+}
+
+.botao-alternativo {
+  background: var(--coral) !important;
+}
+
+/* Segunda pagina - Recursos HTML5 + css Avancado */
+
+.painel-detalhes {
+  border: 1px solid rgba(7, 59, 76, 0.14);
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+  background: rgba(22, 166, 182, 0.05);
+}
+
+.painel-detalhes summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.bloco-editavel {
+  min-height: 130px;
+  padding: 1rem;
+  border: 2px dashed rgba(10, 92, 120, 0.35);
+  border-radius: 18px;
+  background: rgba(255, 250, 241, 0.8);
+}
+
+.area-drag {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.cartao-arrastavel,
+.alvo-drop {
+  min-height: 110px;
+  padding: 1rem;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.cartao-arrastavel {
+  background: linear-gradient(160deg,
+      rgba(10, 192, 120, 0.9),
+      rgba(22, 166, 182, 0.75));
+  color: #FFFFFF;
+  cursor: grab;
+}
+
+.cartao-arrastavel.arrastando {
+  opacity: 0.55;
+  cursor: grabbing;
+}
+
+.alvo-drop {
+  align-content: start;
+  background: rgba(243, 231, 201, 0.55);
+  border: 2px dashed rgba(235, 11, 77, 0.45);
+  gap: 0.8rem;
+}
+
+.alvo-drop-ativo {
+  background: rgba(22, 166, 182, 0.14);
+  border-color: var(--oceano);
+  transform: scale(1.01);
+}
+
+.titulo-drop {
+  color: var(--oceano-profundo);
+  margin: 0;
+  font-weight: 700;
+}
+
+.campo-revisao {
+  border: 1px solid rgba(7, 59, 76, 0.16);
+  border-radius: 16px;
+  font: inherit;
+  padding: 0.95rem 1rem;
+  width: 100%;
+}
+
+.barra-ferramenta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.menu-demo {
+  display: grid;
+  gap: 1rem;
+}
+
+.menu-acoes {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.menu-acoes button,
+.barra-ferramentas button {
+  padding: 0.85rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(7, 59, 76, 0.1);
+  color: var(--oceano-profundo);
+  font: inherit;
+  font-weight: 700;
+}
+
+.menu-acoes button {
+  background: rgba(235, 111, 77, 0.14);
+  color: #7a341f;
+}
+
+.painel-toolbar {
+  padding: 1.1rem 1.2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(7, 59, 76, 0.14);
+  background: rgba(255, 250, 241, 0.82);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.painel-legenda {
+  margin: 0 0 0 0.45rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--texto-suave);
+}
+
+.painel-toolbar p:last-child {
+  margin: 0;
+}
+
+.painel-toolbar.modo-normal {
+  background: rgba(255, 250, 241, 0.82);
+}
+
+.painel-toolbar.modo-destaque {
+  background: rgba(245, 166, 35, 0.2);
+  transform: scale(1.01);
+}
+
+.painel-toolbar.modo-compacto {
+  background: rgba(22, 166, 182, 0.12);
+  max-width: 28rem;
+}
+
+@media (max-width: 980px) {
+
+  .grade-definicoes,
+  .grade-recursos,
+  .quadro-info,
+  .painel-duplo,
+  .area-drag,
+  .lista-tags {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Inicio terceira pagina | Midias */
+/* Devera ser contruida atraves do enunciado e guia em foruns do Canvas de apoio a finalizacao */
+/* Rodar Javascript que gera as Paginas restantes 2 e 3 */
+
 /* Rodrigo Baptista de Souza Fontes - 190712 */
